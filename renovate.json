@@ -1,4 +1,30 @@
 {
-  "extends": ["local>artur-rios/yggdrasil//renovate/default"],
-  "baseBranchPatterns": ["main"]
+  "extends": [
+    "local>artur-rios/yggdrasil//renovate/default"
+  ],
+  "baseBranchPatterns": [
+    "main"
+  ],
+  "packageRules": [
+    {
+      "description": "The lint configuration is react-scripts 5's (eslint-config-react-app), whose @typescript-eslint/parser cannot load TypeScript 7: `npm run lint` stops with \"Failed to load parser ... Cannot read properties of undefined (reading BarBarToken)\". react-scripts 5.0.1 is its last release. Hold TypeScript at 6 until the application leaves react-scripts.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "react-scripts 5 compiles the stylesheets through sass-loader's legacy API, which Dart Sass 2 removed: `npm run build` stops with \"SassError: implementation.render is not a function\". Hold Sass at 1 until the application leaves react-scripts.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "sass"
+      ],
+      "allowedVersions": "<2"
+    }
+  ]
 }
