@@ -9,7 +9,7 @@
 #                    process.env.REACT_APP_GIT_COMMIT and REACT_APP_YGG_ENVIRONMENT. Public values: never pass a secret
 #                    as a build argument.
 # PUBLIC_HOST (the stack passes it too) is not used here, and an unused build argument is not an error.
-FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS build
+FROM node:26.15.1-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -26,7 +26,7 @@ ENV PUBLIC_URL=${PUBLIC_PATH} \
     GENERATE_SOURCEMAP=false
 RUN npm run build
 
-FROM joseluisq/static-web-server:2.44.1@sha256:94618e3d17802265a21926217e6f9e7832b311b6fbf5933684001739fafed06a
+FROM joseluisq/static-web-server:2.44.4@sha256:9816c7236b4ff2b591f0866870943efd56887803bf6fd4e7d7195790933b58d9
 
 # Declared again: an argument lives in the stage that declares it.
 ARG PUBLIC_PATH=
